@@ -1,0 +1,11 @@
+dist/
+release/
+_test/
+installer/build/
+installer/build_info.json
+__pycache__/
+*.apk
+*.xapk
+*.swf
+*.PBP
+save.dat

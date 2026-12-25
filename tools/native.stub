@@ -1,0 +1,361 @@
+# Classes implemented by hand in src/rt.h.  p = get_/set_ property, v = raw field, f = method, s* = static
+class flash.geom.Point = Point
+c (x:Number=0,y:Number=0)
+v x:Number
+v y:Number
+f clone():Point
+p length:Number
+f add(p:Point):Point
+f subtract(p:Point):Point
+f setTo(x:Number,y:Number):void
+f normalize(n:Number):void
+sf distance(a:Point,b:Point):Number
+class flash.geom.Rectangle = Rectangle
+c (x:Number=0,y:Number=0,w:Number=0,h:Number=0)
+v x:Number
+v y:Number
+v width:Number
+v height:Number
+p left:Number
+p right:Number
+p top:Number
+p bottom:Number
+f clone():Rectangle
+f contains(x:Number,y:Number):Boolean
+f containsPoint(p:Point):Boolean
+f containsRect(r:Rectangle):Boolean
+f intersects(r:Rectangle):Boolean
+f intersection(r:Rectangle):Rectangle
+f setTo(x:Number,y:Number,w:Number,h:Number):void
+f inflate(x:Number,y:Number):void
+f offset(x:Number,y:Number):void
+class flash.geom.Matrix = Matrix
+c (a:Number=1,b:Number=0,c:Number=0,d:Number=1,tx:Number=0,ty:Number=0)
+v a:Number
+v b:Number
+v c:Number
+v d:Number
+v tx:Number
+v ty:Number
+f scale(x:Number,y:Number):void
+f translate(x:Number,y:Number):void
+f rotate(r:Number):void
+f identity():void
+class Array = Array
+f push(v:*):int
+f pop():*
+f shift():*
+f unshift(v:*):int
+f splice(i:int,n:int=0x7fffffff):Array
+f indexOf(v:*):int
+f concat(v:*=undefined):Array
+f slice(a:int=0,b:int=0x7fffffff):Array
+f reverse():Array
+f join(s:String=null):String
+f removeAt(i:int):*
+p length:int
+class flash.utils.Dictionary = Dictionary
+c (weak:Boolean=false)
+class Date = Date
+c (y:Number=NaN,m:Number=NaN,d:Number=1,h:Number=0,mi:Number=0,s:Number=0,ms:Number=0)
+p time:Number
+p day:int
+p date:int
+p month:int
+p fullYear:int
+p hours:int
+p minutes:int
+p seconds:int
+p milliseconds:int
+f getTime():Number
+class flash.utils.Timer = Timer
+c (d:Number=0,n:int=0)
+f start():void
+f stop():void
+f removeEventListener(t:String,f:Function):void
+f addEventListener(t:String,f:Function,a:*=undefined,b:*=undefined,c:*=undefined):void
+class flash.net.SharedObject = SharedObject
+v data:Dictionary
+sf getLocal(n:String):SharedObject
+f flush():void
+class flash.media.SoundTransform = SoundTransform
+c (v:Number=1,p:Number=0)
+v volume:Number
+class flash.media.SoundChannel = SoundChannel
+p soundTransform:SoundTransform
+p position:Number
+f stop():void
+class flash.media.Sound = Sound
+f play(pos:Number=0,loops:int=0,t:SoundTransform=null):SoundChannel
+class flash.display.DisplayObject = FlDisplayObject
+v x:Number
+v y:Number
+v width:Number
+v height:Number
+v rotation:Number
+v scaleX:Number
+v scaleY:Number
+v name:String
+p transform:FlTransform
+class flash.display.DisplayObjectContainer : flash.display.DisplayObject = FlDisplayObjectContainer
+p numChildren:int
+f getChildAt(i:int):flash.display.DisplayObject
+class flash.display.MovieClip : flash.display.DisplayObjectContainer = FlMovieClip
+class flash.geom.FlTransform = FlTransform
+p matrix:Matrix
+class starling.events.Event = Event
+v type:String
+v target:Obj
+p currentTarget:Obj
+p data:*
+sc TRIGGERED:String
+sc TOUCH:String
+sc ENTER_FRAME:String
+sc ADDED_TO_STAGE:String
+sc REMOVED_FROM_STAGE:String
+sc COMPLETE:String
+f stopPropagation():void
+f stopImmediatePropagation():void
+class starling.events.TouchEvent : starling.events.Event = TouchEvent
+sc TOUCH:String
+f getTouches(t:DisplayObject,phase:String=null):vec Touch
+f getTouch(t:DisplayObject,phase:String=null):Touch
+class starling.events.Touch = Touch
+v globalX:Number
+v globalY:Number
+v previousGlobalX:Number
+v previousGlobalY:Number
+v phase:String
+v id:int
+v target:DisplayObject
+f getLocation(s:DisplayObject):Point
+f getPreviousLocation(s:DisplayObject):Point
+class starling.events.TouchPhase = TouchPhase
+sc BEGAN:String
+sc MOVED:String
+sc ENDED:String
+sc HOVER:String
+sc STATIONARY:String
+class starling.events.KeyboardEvent : starling.events.Event = KeyboardEvent
+v keyCode:int
+sc KEY_DOWN:String
+sc KEY_UP:String
+class starling.events.EventDispatcher = EventDispatcher
+f addEventListener(t:String,f:Function):void
+f removeEventListener(t:String,f:Function):void
+f removeEventListeners(t:String=null):void
+f hasEventListener(t:String):Boolean
+f dispatchEventWith(t:String,bubbles:Boolean=false,d:*=undefined):void
+class starling.filters.ColorMatrixFilter = ColorMatrixFilter
+c ()
+f reset():void
+f adjustBrightness(v:Number):void
+f tint(c:uint,a:Number=1):void
+f dispose():void
+class starling.display.DisplayObject : starling.events.EventDispatcher = DisplayObject
+p x:Number
+p y:Number
+p pivotX:Number
+p pivotY:Number
+p scaleX:Number
+p scaleY:Number
+p rotation:Number
+p alpha:Number
+p visible:Boolean
+p touchable:Boolean
+p width:Number
+p height:Number
+p name:String
+p bounds:Rectangle
+p filter:ColorMatrixFilter
+p parent:DisplayObjectContainer
+p stage:Stage
+p blendMode:String
+p mask:DisplayObject
+f getBounds(t:DisplayObject,r:Rectangle=null):Rectangle
+f dispose():void
+f removeFromParent(d:Boolean=false):void
+f globalToLocal(p:Point,r:Point=null):Point
+f localToGlobal(p:Point,r:Point=null):Point
+class starling.display.DisplayObjectContainer : starling.display.DisplayObject = DisplayObjectContainer
+p numChildren:int
+f addChild(c:DisplayObject):DisplayObject
+f addChildAt(c:DisplayObject,i:int):DisplayObject
+f removeChild(c:DisplayObject,d:Boolean=false):DisplayObject
+f removeChildAt(i:int,d:Boolean=false):DisplayObject
+f removeChildren(a:int=0,b:int=-1,d:Boolean=false):void
+f getChildAt(i:int):DisplayObject
+f getChildIndex(c:DisplayObject):int
+f setChildIndex(c:DisplayObject,i:int):void
+f contains(c:DisplayObject):Boolean
+f swapChildren(a:DisplayObject,b:DisplayObject):void
+class starling.display.Sprite : starling.display.DisplayObjectContainer = Sprite
+c ()
+class starling.display.Stage : starling.display.DisplayObjectContainer = Stage
+p color:uint
+p stageWidth:int
+p stageHeight:int
+class starling.display.Mesh : starling.display.DisplayObject = Mesh
+p color:uint
+p texture:Texture
+p textureSmoothing:String
+p pixelSnapping:Boolean
+f getVertexColor(i:int):uint
+f setVertexColor(i:int,c:uint):void
+f getVertexAlpha(i:int):Number
+f setVertexAlpha(i:int,c:Number):void
+class starling.display.Quad : starling.display.Mesh = Quad
+c (w:Number,h:Number,c:uint=0xffffff)
+f readjustSize(w:Number=-1,h:Number=-1):void
+class starling.display.Image : starling.display.Quad = Image
+c (t:Texture)
+class starling.display.MovieClip : starling.display.Image = MovieClip
+c (t:vec Texture,fps:Number=12)
+f play():void
+f pause():void
+f stop():void
+f setFrameDuration(i:int,d:Number):void
+f getFrameDuration(i:int):Number
+f setFrameTexture(i:int,t:Texture):void
+f getFrameTexture(i:int):Texture
+f advanceTime(t:Number):void
+p numFrames:int
+p loop:Boolean
+p currentFrame:int
+p fps:Number
+p isPlaying:Boolean
+p isComplete:Boolean
+p currentTime:Number
+p totalTime:Number
+class starling.display.Button : starling.display.DisplayObjectContainer = Button
+c (up:Texture,text:String=null,down:Texture=null,over:Texture=null,dis:Texture=null)
+p enabled:Boolean
+p state:String
+p scaleWhenDown:Number
+p alphaWhenDisabled:Number
+p alphaWhenDown:Number
+p upState:Texture
+p downState:Texture
+p textureSmoothing:String
+f disableBoundCheck():void
+f readjustSize():void
+class starling.display.ButtonState = ButtonState
+sc UP:String
+sc DOWN:String
+sc OVER:String
+sc DISABLED:String
+class starling.textures.TextureSmoothing = TextureSmoothing
+sc NONE:String
+sc BILINEAR:String
+class starling.textures.Texture = Texture
+p width:Number
+p height:Number
+f dispose():void
+class starling.textures.RenderTexture : starling.textures.Texture = RenderTexture
+c (w:int,h:int)
+f draw(o:DisplayObject,m:Matrix=null,a:Number=1):void
+f clear():void
+class starling.textures.TextureAtlas = TextureAtlas
+f getTexture(n:String):Texture
+f getTextures(n:String=null):vec Texture
+f dispose():void
+class starling.animation.Juggler = Juggler
+c ()
+f add(o:Obj):uint
+f remove(o:Obj):uint
+f removeTweens(o:Obj):void
+f contains(o:Obj):Boolean
+f advanceTime(t:Number):void
+f purge():void
+f delayCall(f:Function,t:Number):uint
+class starling.animation.Tween : starling.events.EventDispatcher = Tween
+c (t:Obj,time:Number,tr:String=null)
+f animate(p:String,v:Number):void
+f moveTo(x:Number,y:Number):void
+f scaleTo(s:Number):void
+f fadeTo(a:Number):void
+f rotateTo(a:Number,t:String=null):void
+f advanceTime(t:Number):void
+p roundToInt:Boolean
+p delay:Number
+v onComplete:Function
+v onStart:Function
+v onUpdate:Function
+v onRepeat:Function
+v onCompleteArgs:Array
+v onUpdateArgs:Array
+v onStartArgs:Array
+v repeatCount:int
+v repeatDelay:Number
+v reverse:Boolean
+v nextTween:Tween
+p isComplete:Boolean
+class starling.animation.Transitions = Transitions
+sc LINEAR:String
+sc EASE_IN:String
+sc EASE_OUT:String
+sc EASE_IN_OUT:String
+sc EASE_IN_BACK:String
+sc EASE_OUT_BACK:String
+sc EASE_OUT_BOUNCE:String
+sc EASE_OUT_ELASTIC:String
+class starling.core.TouchProcessor = TouchProcessor
+f cancelTouches():void
+class starling.core.Starling = Starling
+sp current:Starling
+sp juggler:Juggler
+sv multitouchEnabled:Boolean
+v stage:Stage
+v touchProcessor:TouchProcessor
+f start():void
+f stop():void
+class starling.text.TextFormat = TextFormat
+f setTo(f:String,s:Number,c:uint=0):void
+v bold:Boolean
+v horizontalAlign:String
+v verticalAlign:String
+class starling.text.TextField : starling.display.DisplayObjectContainer = TextField
+c (w:int,h:int,t:String=null)
+v format:TextFormat
+v border:Boolean
+p textBounds:Rectangle
+p pixelSnapping:Boolean
+class starling.utils.Align = Align
+sc LEFT:String
+sc RIGHT:String
+sc CENTER:String
+sc TOP:String
+sc BOTTOM:String
+class TextureManager = TextureManager
+sv sTextureAtlas:TextureAtlas
+sv hudTextureAtlas:TextureAtlas
+sv group1TextureAtlas:TextureAtlas
+sv introTextureAtlas:TextureAtlas
+sv intro2TextureAtlas:TextureAtlas
+sf Init():void
+sf GetBackgroundTexture():TextureAtlas
+sf LoadTexture():void
+sf UnloadTexture():void
+sf LoadIntroTexture():void
+sf UnloadIntroTexture():void
+class StringsManager = StringsManager
+sf Init():void
+sf GetString(s:String):String
+sf ConfirmChineseLanguage():void
+sf ReloadEnglishStrings():void
+class flash.events.KeyboardEvent = FlKeyboardEvent
+v keyCode:int
+sc KEY_DOWN:String
+sc KEY_UP:String
+f preventDefault():void
+f stopImmediatePropagation():void
+class flash.ui.Keyboard = Keyboard
+sc BACK:int
+class flash.desktop.NativeApplication = NativeApplication
+sp nativeApplication:NativeApplication
+f addEventListener(t:String,f:Function,a:*=undefined,b:*=undefined,c:*=undefined):void
+f removeEventListener(t:String,f:Function):void
+f exit():void
+class Str = Str
+class Fn = Fn
+class DelayedCall = DelayedCall
